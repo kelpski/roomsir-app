@@ -103,7 +103,7 @@ export default function Products() {
               <Menu>
                 <MenuTrigger className="grid size-9 place-items-center rounded-full hover:bg-muted" aria-label={`Actions for ${p.name}`}><MoreHorizontal className="size-4" /></MenuTrigger>
                 <MenuContent>
-                  {p.status === 'active' && <MenuItem onSelect={() => window.open(`/p/${p.slug}`, '_blank')}><Eye /> View as customer</MenuItem>}
+                  {p.status === 'active' && <MenuItem onSelect={() => window.open(`${import.meta.env.BASE_URL}p/${p.slug}`, '_blank')}><Eye /> View as customer</MenuItem>}
                   {manage && p.status === 'active' && <MenuItem onSelect={() => act(p.id, 'pause')}><Pause /> Pause</MenuItem>}
                   {manage && ['paused', 'draft', 'archived'].includes(p.status) && <MenuItem onSelect={() => act(p.id, 'activate')}><Play /> Publish</MenuItem>}
                   {manage && <MenuItem onSelect={() => dup(p.id)}><Copy /> Duplicate</MenuItem>}

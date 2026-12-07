@@ -17,10 +17,25 @@ const queryClient = new QueryClient({
   },
 });
 
-createRoot(document.getElementById('root')!).render(
+async function start() {
+  let Bar: (() => JSX.Element) | null = null;
+  if (import.meta.env.VITE_DEMO) {
+    try {
+      const [{ installDemo }, { DemoBar }] = await Promise.all([import('./demo/install'), import('./demo/DemoBar')]);
+      await installDemo();
+      Bar = DemoBar;
+    } catch (e) {
+      console.error(e);
+      document.getElementById('root')!.innerHTML =
+        '<p style="font:15px system-ui;max-width:32rem;margin:20vh auto;padding:0 1rem">The demo couldn’t start in this browser. It needs a recent Chrome, Edge, Firefox or Safari with storage enabled (private windows may block it).</p>';
+      return;
+    }
+  }
+  createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <QueryClientProvider client={queryClient}>
-      <BrowserRouter>
+      <BrowserRouter basename={import.meta.env.BASE_URL}>
+        {Bar && <Bar />}
         <TripProvider>
           <App />
           <Toaster position="top-center" richColors closeButton toastOptions={{ className: 'font-sans' }} />
@@ -28,4 +43,6 @@ createRoot(document.getElementById('root')!).render(
       </BrowserRouter>
     </QueryClientProvider>
   </StrictMode>,
-);
+  );
+}
+void start();

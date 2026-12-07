@@ -51,6 +51,18 @@ Promo code `DEMO10` gives 10% off orders over €20.
 
 With `PAYMENTS_MODE=dev` (the default), checkout leads to a test payment page instead of Stripe, and payouts are simulated. Nothing pretends to be a real charge: the UI says so wherever money is involved.
 
+## Online demo
+
+**https://kelpski.github.io/roomsir-app/**
+
+The demo is the same app and the same API code, but the API runs inside the browser on an in-browser PostgreSQL ([PGlite](https://pglite.dev)), so it needs no server. Every visitor gets a private copy of the seeded data in their own browser. Payments are simulated and file uploads are turned off. `.github/workflows/demo-pages.yml` rebuilds it on every push to `main`. To build it locally:
+
+```bash
+pnpm --filter @roomsir/marketplace build:demo
+```
+
+The demo data is a snapshot in `apps/marketplace/demo/` (`seed.sql` plus the seeded product images). The browser replacements for the Node-only backend modules are in `apps/marketplace/src/demo/`.
+
 ## Checks
 
 ```bash

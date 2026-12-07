@@ -22,7 +22,8 @@ export function rateLimit(name: string, max: number, windowMs: number): Middlewa
   };
 }
 
-setInterval(() => {
+const sweeper = setInterval(() => {
   const now = Date.now();
   for (const [k, b] of buckets) if (b.reset < now) buckets.delete(k);
-}, 60_000).unref();
+}, 60_000) as unknown as { unref?: () => void };
+sweeper.unref?.();

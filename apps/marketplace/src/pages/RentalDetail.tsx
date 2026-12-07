@@ -10,7 +10,7 @@ import { dateTime, longDate, money, range, toIso } from '@/lib/format';
 import { useMe } from '@/state/auth';
 import { useDocumentTitle } from '@/lib/hooks';
 import type { Fulfillment, Order, OrderItem } from '@/lib/types';
-import { cn } from '@/lib/utils';
+import { cn, routerPath } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
 import { Field, Select, Textarea, Input } from '@/components/ui/input';
 import { Empty, Notice, Panel, Skeleton, Badge } from '@/components/ui/misc';
@@ -110,7 +110,7 @@ function FulfillmentCard({ o, f, onChange }: { o: Order; f: Fulfillment; onChang
       const r = await api<{ redirectUrl: string | null; completed: boolean }>(`/rentals/${o.id}/extensions/${eid}/pay`, { method: 'POST' });
       if (r.redirectUrl) {
         const u = new URL(r.redirectUrl, location.origin);
-        u.origin === location.origin ? navigate(u.pathname + u.search) : location.assign(r.redirectUrl);
+        u.origin === location.origin ? navigate(routerPath(u)) : location.assign(r.redirectUrl);
       } else onChange();
     } catch (e) {
       toast.error(errorMessage(e));

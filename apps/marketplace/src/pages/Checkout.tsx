@@ -8,7 +8,7 @@ import { useCart } from '@/state/cart';
 import { useMe } from '@/state/auth';
 import { useTrip } from '@/state/trip';
 import { useDocumentTitle } from '@/lib/hooks';
-import { cn } from '@/lib/utils';
+import { cn, routerPath } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
 import { Field, Input, Textarea } from '@/components/ui/input';
 import { Notice, PageTitle, Panel, Skeleton } from '@/components/ui/misc';
@@ -125,7 +125,7 @@ export default function Checkout() {
       });
       if (res.redirectUrl) {
         const u = new URL(res.redirectUrl, location.origin);
-        if (u.origin === location.origin) navigate(u.pathname + u.search);
+        if (u.origin === location.origin) navigate(routerPath(u));
         else location.assign(res.redirectUrl);
       } else if (res.status === 'paid') navigate(`/orders/${res.orderId}`);
       else setFormError('This checkout has already been used. Refresh the page to start again.');

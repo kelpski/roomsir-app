@@ -375,7 +375,7 @@ function Privacy() {
         </label>
         <div className="flex items-center justify-between gap-4 px-4 py-3.5">
           <span><span className="block font-semibold">Download your data</span><span className="text-[13px] text-muted-foreground">Profile, rentals, reviews and consents as JSON.</span></span>
-          <a href="/api/account/export" className="inline-flex h-9 items-center gap-2 rounded-lg border px-3 text-sm font-semibold hover:bg-muted"><Download className="size-4" /> Export</a>
+          <a href="/api/account/export" onClick={downloadExport} className="inline-flex h-9 items-center gap-2 rounded-lg border px-3 text-sm font-semibold hover:bg-muted"><Download className="size-4" /> Export</a>
         </div>
       </Panel>
       <Panel className="mt-6 border-danger/30 p-5">
@@ -394,4 +394,17 @@ function Privacy() {
       </Dialog>
     </>
   );
+}
+
+/** Fetches the export with the API client headers and saves it as a file (works in the in-browser demo too). */
+async function downloadExport(e: { preventDefault: () => void }) {
+  e.preventDefault();
+  try {
+    const data = await api('/account/export');
+    const url = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' }));
+    Object.assign(document.createElement('a'), { href: url, download: 'roomsir-data-export.json' }).click();
+    URL.revokeObjectURL(url);
+  } catch (err) {
+    toast.error(errorMessage(err));
+  }
 }
