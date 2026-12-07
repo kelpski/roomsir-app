@@ -23,7 +23,7 @@ export function createApp() {
   app.use('*', secureHeaders({ crossOriginResourcePolicy: 'same-site' }));
 
   // Public, content-hashed upload variants (product images, avatars, logos).
-  app.use('/uploads/public/*', serveStatic({ root: relative(process.cwd(), env.UPLOAD_DIR), onFound: (_p, c) => c.header('Cache-Control', 'public, max-age=31536000, immutable') }));
+  app.use('/uploads/public/*', serveStatic({ root: relative(process.cwd(), env.UPLOAD_DIR), rewriteRequestPath: (p) => p.replace(/^\/uploads/, ''), onFound: (_p, c) => c.header('Cache-Control', 'public, max-age=31536000, immutable') }));
   app.use('/api/uploads/public/*', serveStatic({ root: relative(process.cwd(), env.UPLOAD_DIR), rewriteRequestPath: (p) => p.replace(/^\/api\/uploads/, ''), onFound: (_p, c) => c.header('Cache-Control', 'public, max-age=31536000, immutable') }));
 
   const api = new Hono();

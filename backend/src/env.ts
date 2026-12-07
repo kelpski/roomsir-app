@@ -1,4 +1,10 @@
+import { existsSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
 import { z } from 'zod';
+
+// Load backend/.env when present (real environment variables take precedence).
+const envFile = fileURLToPath(new URL('../.env', import.meta.url));
+if (existsSync(envFile) && process.env.NODE_ENV !== 'test') process.loadEnvFile(envFile);
 
 const bool = z
   .enum(['true', 'false', '1', '0', ''])

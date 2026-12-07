@@ -16,7 +16,6 @@
   },
   "dependencies": {
     "@hono/node-server": "^1.13.7",
-    "@roomsir/types": "workspace:*",
     "@roomsir/validation": "workspace:*",
     "hono": "^4.6.16",
     "pg": "^8.13.1",

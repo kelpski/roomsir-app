@@ -37,12 +37,6 @@ importers:
       '@radix-ui/react-tooltip':
         specifier: ^1.1.6
         version: 1.4.3(@types/react-dom@18.3.7(@types/react@18.3.32))(@types/react@18.3.32)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
-      '@roomsir/api-client':
-        specifier: workspace:*
-        version: link:../../packages/api-client
-      '@roomsir/types':
-        specifier: workspace:*
-        version: link:../../packages/types
       '@roomsir/validation':
         specifier: workspace:*
         version: link:../../packages/validation
@@ -88,6 +82,9 @@ importers:
       vaul:
         specifier: ^1.1.2
         version: 1.1.2(@types/react-dom@18.3.7(@types/react@18.3.32))(@types/react@18.3.32)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
+      zod:
+        specifier: ^3.24.1
+        version: 3.25.76
     devDependencies:
       '@types/react':
         specifier: ^18.3.18
@@ -125,9 +122,6 @@ importers:
       '@hono/node-server':
         specifier: ^1.13.7
         version: 1.19.19(hono@4.13.23)
-      '@roomsir/types':
-        specifier: workspace:*
-        version: link:../packages/types
       '@roomsir/validation':
         specifier: workspace:*
         version: link:../packages/validation
@@ -162,29 +156,6 @@ importers:
       vitest:
         specifier: ^2.1.8
         version: 2.1.9(@types/node@22.20.7)(terser@5.51.4)
-
-  packages/api-client:
-    dependencies:
-      '@roomsir/types':
-        specifier: workspace:*
-        version: link:../types
-      '@roomsir/validation':
-        specifier: workspace:*
-        version: link:../validation
-    devDependencies:
-      typescript:
-        specifier: ~5.7.3
-        version: 5.7.3
-
-  packages/types:
-    dependencies:
-      '@roomsir/validation':
-        specifier: workspace:*
-        version: link:../validation
-    devDependencies:
-      typescript:
-        specifier: ~5.7.3
-        version: 5.7.3
 
   packages/validation:
     dependencies:

@@ -195,7 +195,7 @@ vendor.get('/overview', async (c) => {
   );
   const top = await q<any>(
     `SELECT p.id, p.name, count(oi.id)::int AS rentals, coalesce(sum(oi.rental_net),0)::bigint AS revenue, p.view_count, p.rating_avg, p.rating_count
-       FROM products p LEFT JOIN order_items oi ON oi.product_id=p.id AND EXISTS (SELECT 1 FROM orders o JOIN fulfillments f ON f.order_id=o.id WHERE o.id=oi.order_id AND f.id=oi.fulfillment_id AND ${PAID} AND f.status <> 'cancelled' AND oi.start_date BETWEEN $2 AND $3)
+       FROM products p LEFT JOIN order_items oi ON oi.product_id=p.id AND EXISTS (SELECT 1 FROM orders o JOIN fulfillments f ON f.order_id=o.id WHERE o.id=oi.order_id AND f.id=oi.fulfillment_id AND ${PAID} AND f.status <> 'cancelled' AND o.paid_at::date BETWEEN $2 AND $3)
       WHERE p.vendor_id=$1 AND p.status <> 'archived' GROUP BY p.id ORDER BY revenue DESC, rentals DESC LIMIT 5`,
     [ctx.vendorId, from, to],
   );
@@ -205,7 +205,7 @@ vendor.get('/overview', async (c) => {
     [ctx.vendorId],
   );
   return c.json({
-    vendor: { id: v.id, name: v.name, status: v.status, commissionBps: v.commission_bps, payoutsEnabled: v.stripe_payouts_enabled, stripeConnected: Boolean(v.stripe_account_id) },
+    vendor: { id: v.id, name: v.name, status: v.status, commissionBps: v.commission_bps, payoutsEnabled: v.stripe_payouts_enabled, stripeConnected: Boolean(v.stripe_account_id), paymentsMode: env.PAYMENTS_MODE },
     range: { from, to },
     currency: 'EUR',
     metrics: {

@@ -41,6 +41,18 @@ export function cardDto(r: any) {
     vendorName: r.vendor_name,
     vendorSlug: r.vendor_slug,
     minRentalDays: r.min_rental_days,
+    maxRentalDays: r.max_rental_days,
+    pricing: {
+      currency: r.currency,
+      dailyPrice: r.daily_price,
+      firstDayPrice: r.first_day_price,
+      additionalDayPrice: r.additional_day_price,
+      weeklyPrice: r.weekly_price,
+      monthlyPrice: r.monthly_price,
+      quantityDiscounts: r.quantity_discounts,
+      depositAmount: r.deposit_amount,
+      deliveryFee: r.delivery_fee,
+    },
     available: r.available ?? null,
     atSelectedHotel: r.at_hotel ?? null,
   };
