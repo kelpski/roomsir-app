@@ -1,0 +1,18 @@
+{
+  "name": "roomsir",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Roomsir — rental marketplace (app.roomsir.com) and its backend",
+  "packageManager": "pnpm@10.28.0",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "dev": "pnpm --parallel --filter @roomsir/backend --filter @roomsir/marketplace dev",
+    "dev:api": "pnpm --filter @roomsir/backend dev",
+    "dev:web": "pnpm --filter @roomsir/marketplace dev",
+    "build": "pnpm -r build",
+    "typecheck": "pnpm -r typecheck",
+    "test": "pnpm -r --if-present test",
+    "db:migrate": "pnpm --filter @roomsir/backend db:migrate",
+    "db:seed": "pnpm --filter @roomsir/backend db:seed"
+  }
+}

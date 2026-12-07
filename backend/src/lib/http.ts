@@ -1,0 +1,45 @@
+import type { Context } from 'hono';
+import { ZodError, type ZodTypeAny, type output } from 'zod';
+
+export class ApiError extends Error {
+  constructor(
+    public status: number,
+    public code: string,
+    message: string,
+    public details?: unknown,
+  ) {
+    super(message);
+  }
+}
+export const badRequest = (code: string, msg: string, details?: unknown) => new ApiError(400, code, msg, details);
+export const unauthorized = (msg = 'Please sign in to continue.') => new ApiError(401, 'unauthorized', msg);
+export const forbidden = (msg = 'You do not have access to this resource.') => new ApiError(403, 'forbidden', msg);
+export const notFound = (what = 'Resource') => new ApiError(404, 'not_found', `${what} not found.`);
+export const conflict = (code: string, msg: string, details?: unknown) => new ApiError(409, code, msg, details);
+
+export async function body<S extends ZodTypeAny>(c: Context, schema: S): Promise<output<S>> {
+  let raw: unknown;
+  try {
+    raw = await c.req.json();
+  } catch {
+    throw badRequest('invalid_json', 'Request body must be JSON.');
+  }
+  return parse(schema, raw);
+}
+
+export function parse<S extends ZodTypeAny>(schema: S, raw: unknown): output<S> {
+  try {
+    return schema.parse(raw);
+  } catch (e) {
+    if (e instanceof ZodError) {
+      const fields: Record<string, string> = {};
+      for (const i of e.issues) fields[i.path.join('.') || '_'] ??= i.message;
+      throw badRequest('validation_failed', e.issues[0]?.message ?? 'Invalid input', { fields });
+    }
+    throw e;
+  }
+}
+
+export function clientIp(c: Context): string {
+  return c.req.header('x-forwarded-for')?.split(',')[0]?.trim() || c.req.header('x-real-ip') || 'local';
+}
